@@ -5,15 +5,23 @@ defmodule AdventOfCode.Day01Test do
 
   # Paste the example input from the puzzle description here.
   @example """
+  10
+  5
+  5
+  5
+  2
+  2
+  3
+  3
+  7
+  9
   """
 
-  @tag :skip
-  test "part1 example" do
-    assert part1(@example) == :expected_answer
+  test "What do you get if you multiply together the three IDs which appear most often?" do
+    assert part1(@example) == 30
   end
 
-  @tag :skip
-  test "part2 example" do
-    assert part2(@example) == :expected_answer
+  test "What do you get if you multiply together the three IDs which appear least often?" do
+    assert part2(@example) == 630
   end
 end
