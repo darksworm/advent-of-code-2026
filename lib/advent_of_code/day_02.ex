@@ -1,15 +1,19 @@
 defmodule AdventOfCode.Day02 do
   @moduledoc "https://adventofcode.com/2026/day/2"
 
+  @pattern "roygbv"
+
   def distance_to_next(current, next) do
-    pattern = "roygbvroygbv"
+    pattern = String.duplicate(@pattern, 2)
     {cur_pos, _} = :binary.match(pattern, current)
+
+    next_char_pos = cur_pos + 1
 
     {next_pos, _} =
       :binary.match(
         pattern,
         next,
-        scope: {cur_pos + 1, byte_size(pattern) - (cur_pos + 1)}
+        scope: {next_char_pos, byte_size(pattern) - next_char_pos}
       )
 
     next_pos - cur_pos
@@ -32,14 +36,11 @@ defmodule AdventOfCode.Day02 do
       |> String.graphemes()
       |> Enum.frequencies()
 
-    new_program =
-      String.duplicate("r", Map.get(counts, "r", 0)) <>
-        String.duplicate("v", Map.get(counts, "v", 0)) <>
-        String.duplicate("b", Map.get(counts, "b", 0)) <>
-        String.duplicate("g", Map.get(counts, "g", 0)) <>
-        String.duplicate("y", Map.get(counts, "y", 0)) <>
-        String.duplicate("o", Map.get(counts, "o", 0))
+    [first | rest] = String.graphemes(@pattern)
 
-    part1(new_program)
+    ([first] ++ Enum.reverse(rest))
+    |> Enum.map(&String.duplicate(&1, Map.get(counts, &1, 0)))
+    |> Enum.join()
+    |> part1
   end
 end
