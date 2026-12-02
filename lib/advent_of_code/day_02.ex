@@ -26,6 +26,20 @@ defmodule AdventOfCode.Day02 do
   end
 
   def part2(input) do
-    input
+    counts =
+      input
+      |> String.trim()
+      |> String.graphemes()
+      |> Enum.frequencies()
+
+    new_program =
+      String.duplicate("r", Map.get(counts, "r", 0)) <>
+        String.duplicate("v", Map.get(counts, "v", 0)) <>
+        String.duplicate("b", Map.get(counts, "b", 0)) <>
+        String.duplicate("g", Map.get(counts, "g", 0)) <>
+        String.duplicate("y", Map.get(counts, "y", 0)) <>
+        String.duplicate("o", Map.get(counts, "o", 0))
+
+    part1(new_program)
   end
 end
