@@ -5,11 +5,29 @@ defmodule AdventOfCode.Day03Test do
 
   # Paste the example input from the puzzle description here.
   @example """
+  #...#
+  .....
+  .....
+  .....
+  #...#
   """
 
-  @tag :skip
-  test "part1 example" do
-    assert part1(@example) == :expected_answer
+  test "find lines" do
+    assert find_lines("#..#") == [{0, 3}]
+    assert find_lines("...#..#") == [{3, 6}]
+    assert find_lines("#..#..#") == [{0, 3}, {0, 6}, {3, 6}]
+  end
+
+  @e2 """
+  #####
+  #####
+  #####
+  #####
+  #####
+  """
+
+  test "p1" do
+    assert part1(@e2) == 30
   end
 
   @tag :skip
