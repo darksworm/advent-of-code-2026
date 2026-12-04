@@ -3,13 +3,13 @@ defmodule AdventOfCode.Day04Test do
 
   import AdventOfCode.Day04
 
-  # Paste the example input from the puzzle description here.
-  @example """
-  """
-
-  @tag :skip
-  test "part1 example" do
-    assert part1(@example) == :expected_answer
+  test "min_instructions" do
+    assert min_instructions("rgbrgbrgbr") == 3
+    assert min_instructions("?rv") == 2
+    assert min_instructions("o??v???y") == 5
+    assert min_instructions("??bg?v??") == 4
+    assert min_instructions("??b?????") == 1
+    assert min_instructions("???") == 1
   end
 
   @tag :skip
