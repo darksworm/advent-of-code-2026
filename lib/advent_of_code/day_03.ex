@@ -65,9 +65,6 @@ defmodule AdventOfCode.Day03 do
       Enum.drop(positions, x + 1)
       |> Enum.map(fn next -> {current, next} end)
     end)
-    |> Enum.map(fn {a, b} ->
-      nil
-    end)
   end
 
   def part2(input) do

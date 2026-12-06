@@ -5,37 +5,51 @@ defmodule AdventOfCode.Day05Test do
 
   # Paste the example input from the puzzle description here.
   @example """
-  1-10
-
-  9
-  10
-  1
-  11
-  9999
   """
 
-  test "part1 example" do
-    assert part1(@example) == 3
+  @btns """
+  [bksp] [9] [2] [*5] [oct] [1->9] [0->3] [*9] [/2]
+  """
+
+  test "[bksp] deletes" do
+    assert btn(123, "[bksp]") == 12
+    assert btn(1, "[bksp]") == 0
+    assert btn(0, "[bksp]") == 0
   end
 
+  test "[*n] multiplies" do
+    assert btn(1, "[*7]") == 7
+    assert btn(0, "[*9]") == 0
+  end
+
+  test "[/n] divides, rouding down" do
+    assert btn(7, "[/7]") == 1
+    assert btn(19, "[/7]") == 2
+    assert btn(36, "[/8]") == 4
+  end
+
+  test "[oct] octalizes the number" do
+    assert btn(123, "[oct]") == 173
+    assert btn(173, "[oct]") == 255
+  end
+
+  test "[m->n] replaces m with n" do
+    assert btn(71717, "[7->3]") == 31313
+    assert btn(0, "[0->9]") == 9
+  end
+
+  test "[n] appends n" do
+    assert btn(6, "[5]") == 65
+    assert btn(0, "[7]") == 7
+  end
+
+  @tag :skip
+  test "part1 example" do
+    assert part1(@example) == :expected_answer
+  end
+
+  @tag :skip
   test "part2 example" do
-    # assert part2(@example) == 10
-    # assert part2("148344845674061-148932885428450\n\n1") == 588_039_754_390
-    # assert part2("10-15\n11-14\n\n1") == 6
-    assert part2("10-15\n11-14\n9-12\n\n1") == 7
-    assert part2("9-12\n11-14\n10-15\n\n1") == 7
-    assert part2("9-12\n11-14\n10-15\n10-15\n\n1") == 7
-    assert part2("1-10\n5-6\n\n1") == 10
-    assert part2("5-6\n1-10\n\n1") == 10
-    assert part2("1-9\n1-10\n\n1") == 10
-    assert part2("1-11\n1-10\n\n1") == 11
-    assert part2("1-10\n1-11\n\n1") == 11
-    assert part2("1-10\n1-11\n1-10\n1-200\n1-11\n1-10\n1-11\n\n1") == 200
-    assert part2("1-10\n1-11\n1-10\n1-200\n1-11\n1-10\n1-11\n\n1") == 200
-    assert part2("1-10\n1-11\n1-10\n1-200\n205-209\n203-205\n\n1") == 207
+    assert part2(@example) == :expected_answer
   end
 end
-
-# 1105256059322264
-# 560675419629464
-# 560675419629464

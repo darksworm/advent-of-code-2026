@@ -27,3 +27,4 @@ erl_crash.dump
 
 # ElixirLS build cache
 /.elixir_ls/
+/attic/**/*.txt
